@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFcleans Sibiu — Estimator & Programare WhatsApp</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #14181f;
+      --muted: #5a6577;
+      --accent: #0f766e;
+      --accent-dark: #0b5c56;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      margin: 0;
+    }
+
+    .estimate-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    .estimate-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .estimate-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .estimate-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .btn-wa {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--wa);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    .preview {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>PFcleans Sibiu — Estimare rapidă</h1>
+      <p class="subtitle">Alege serviciul și detaliile, vezi estimarea orientativă și trimite direct pe WhatsApp.</p>
+
+      <div class="field">
+        <label for="service">Serviciu</label>
+        <select id="service">
+          <option value="covoare" data-unit="mp" data-min="20" data-max="28">Curățare covoare / mochete (lei / mp)</option>
+          <option value="canapea" data-unit="locuri" data-min="60" data-max="85">Curățare canapea / colțar (lei / loc)</option>
+          <option value="saltea" data-unit="buc" data-min="140" data-max="220">Curățare saltea (lei / bucată)</option>
+          <option value="auto" data-unit="masina" data-min="180" data-max="320">Tapițerie / interior auto (lei / mașină)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label id="qtyLabel" for="qty">Suprafață (mp)</label>
+        <input id="qty" type="number" min="1" step="0.5" value="8" />
+      </div>
+
+      <div class="checkbox-row">
+        <input id="sanitization" type="checkbox" />
+        <label for="sanitization" style="margin:0; font-weight:500;">Adaugă igienizare abur / ozon (+50 – 80 lei orientativ)</label>
+      </div>
+
+      <div class="field">
+        <label for="zone">Zonă în Sibiu / Predare</label>
+        <input id="zone" type="text" placeholder="Ex: Ștrand, Șoseaua Alba Iulia, predare la atelier" />
+      </div>
+
+      <div class="field">
+        <label for="notes">Detalii suplimentare (opțional)</label>
+        <textarea id="notes" placeholder="Ex: pete, păr animale, ziua preferată..."></textarea>
+      </div>
+
+      <div class="estimate-box">
+        <div class="estimate-label">Estimare orientativă</div>
+        <div class="estimate-value" id="estimateValue">160 – 224 lei</div>
+        <div class="estimate-note">Prețul final se confirmă după măsurători/verificare sau la predare.</div>
+      </div>
+
+      <a id="waLink" class="btn-wa" href="#" target="_blank" rel="noopener">
+        Trimite cererea pe WhatsApp
+      </a>
+
+      <div class="preview" id="msgPreview"></div>
+    </div>
+  </div>
+
+  <script>
+    const WA_PHONE = "40754768524";
+
+    const serviceEl = document.getElementById("service");
+    const qtyEl = document.getElementById("qty");
+    const qtyLabelEl = document.getElementById("qtyLabel");
+    const sanEl = document.getElementById("sanitization");
+    const zoneEl = document.getElementById("zone");
+    const notesEl = document.getElementById("notes");
+    const estimateValueEl = document.getElementById("estimateValue");
+    const waLinkEl = document.getElementById("waLink");
+    const msgPreviewEl = document.getElementById("msgPreview");
+
+    const unitLabels = {
+      mp: { label: "Suprafață (mp)", unitText: "mp", defaultQty: 8 },
+      locuri: { label: "Număr locuri", unitText: "locuri", defaultQty: 3 },
+      buc: { label: "Număr bucăți", unitText: "buc", defaultQty: 1 },
+      masina: { label: "Număr mașini", unitText: "mașini", defaultQty: 1 }
+    };
+
+    function updateAll(resetQty = false) {
+      const opt = serviceEl.options[serviceEl.selectedIndex];
+      const unit = opt.dataset.unit;
+      const minRate = Number(opt.dataset.min);
+      const maxRate = Number(opt.dataset.max);
+      const serviceText = opt.text.split(" (")[0];
+
+      qtyLabelEl.textContent = unitLabels[unit].label;
+      if (resetQty) {
+        qtyEl.value = unitLabels[unit].defaultQty;
+      }
+
+      const qty = Math.max(0.5, Number(qtyEl.value) || 1);
+      let totalMin = Math.round(qty * minRate);
+      let totalMax = Math.round(qty * maxRate);
+
+      if (sanEl.checked) {
+        totalMin += 50;
+        totalMax += 80;
+      }
+
+      const estimateText = `${totalMin} – ${totalMax} lei`;
+      estimateValueEl.textContent = estimateText;
+
+      const zoneText = zoneEl.value.trim() || "nespecificată";
+      const notesText = notesEl.value.trim();
+      const extraText = sanEl.checked ? "Da (abur / ozon)" : "Nu";
+
+      const lines = [
+        "Bună! Vreau o programare / confirmare la PFcleans Sibiu:",
+        `• Serviciu: ${serviceText}`,
+        `• Cantitate: ${qty} ${unitLabels[unit].unitText}`,
+        `• Igienizare abur/ozon: ${extraText}`,
+        `• Estimare site: ${estimateText}`,
+        `• Zonă / predare: ${zoneText}`
+      ];
+
+      if (notesText) {
+        lines.push(`• Detalii: ${notesText}`);
+      }
+
+      const message = lines.join("\n");
+      msgPreviewEl.textContent = "Previzualizare mesaj WhatsApp:\n\n" + message;
+      waLinkEl.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+    }
+
+    serviceEl.addEventListener("change", () => updateAll(true));
+    qtyEl.addEventListener("input", () => updateAll(false));
+    sanEl.addEventListener("change", () => updateAll(false));
+    zoneEl.addEventListener("input", () => updateAll(false));
+    notesEl.addEventListener("input", () => updateAll(false));
+
+    updateAll(false);
+  </script>
+</body>
+</html>
