@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFcleans Sibiu — Curățare Textile, Tapițerie & Estimare Rapidă</title>
+  <style>
+    :root {
+      --brand-blue: #1b639b;
+      --brand-blue-dark: #124670;
+      --brand-blue-deep: #0d3252;
+      --brand-silver: #cbd5e1;
+      --brand-tint: #eef6fc;
+      --brand-tint-2: #f7fbff;
+      --page-bg: #ffffff;
+      --card: #ffffff;
+      --text: #0f2438;
+      --muted: #4b657d;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --border: #d7e7f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(27, 99, 155, 0.12), transparent 46%),
+        linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 26px 16px 32px;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+      padding: 20px 16px 0;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .emblem-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(145deg, #e2e8f0, var(--brand-blue), var(--brand-blue-dark));
+      box-shadow: 0 8px 20px rgba(18, 70, 112, 0.18);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .emblem-core {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #2a7bb8 0%, var(--brand-blue) 55%, var(--brand-blue-deep) 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 2px solid rgba(226, 232, 240, 0.75);
+      user-select: none;
+    }
+
+    .emblem-pf {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #f8fafc;
+    }
+
+    .emblem-sub {
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--brand-tint);
+      border: 1px solid #b9d9f2;
+      color: var(--brand-blue-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(1.65rem, 5vw, 2.2rem);
+      line-height: 1.15;
+      color: var(--brand-blue-deep);
+      letter-spacing: -0.02em;
+    }
+
+    h1 span {
+      color: var(--brand-blue);
+    }
+
+    .hero-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 610px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-main,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-main {
+      background: var(--wa);
+      color: #ffffff;
+      flex: 1 1 210px;
+    }
+
+    .btn-main:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--brand-blue-dark);
+      border: 1.5px solid var(--brand-blue);
+      flex: 1 1 170px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--brand-tint);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(27, 99, 155, 0.05);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--brand-blue-deep);
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(18, 70, 112, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--brand-blue-deep);
+      letter-spacing: -0.01em;
+    }
+
+    .lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .srv-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .srv-visual {
+      position: relative;
+      height: 150px;
+      background: linear-gradient(145deg, var(--brand-tint-2) 0%, var(--brand-tint) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .srv-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .srv-visual.has-photo img {
+      display: block;
+    }
+
+    .srv-visual.has-photo .srv-placeholder {
+      display: none;
+    }
+
+    .srv-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      color: var(--brand-blue-dark);
+    }
+
+    .srv-placeholder svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .srv-placeholder span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+      background: #ffffff;
+      border: 1px solid #c9e1f5;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .srv-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: var(--brand-blue-dark);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .srv-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .srv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .srv-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--brand-blue-deep);
+    }
+
+    .srv-price {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--brand-blue);
+      white-space: nowrap;
+    }
+
+    .srv-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--brand-blue-deep);
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #bfd7ec;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(27, 99, 155, 0.14);
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #c9e1f5;
+      border-radius: 12px;
+      background: var(--brand-tint-2);
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      margin: 0;
+    }
+
+    .estimate-box {
+      background: var(--brand-tint);
+      border: 1px solid #b9d9f2;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .estimate-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .estimate-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--brand-blue-deep);
+      margin: 2px 0;
+    }
+
+    .estimate-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-wa {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--wa);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    .preview {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--brand-tint-2);
+      border: 1px dashed #9fc8ea;
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: pre-line;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 20px rgba(18, 70, 112, 0.08);
+      padding: 10px 14px;
+      z-index: 50;
+    }
+
+    .sticky-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-info {
+      color: var(--text);
+      font-size: 0.82rem;
+      line-height: 1.25;
+    }
+
+    .sticky-info strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--brand-blue-dark);
+    }
+
+    .sticky-btn {
+      background: var(--wa);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand-header">
+        <div class="emblem-ring" aria-label="Emblema PF CLEANS">
+          <div class="emblem-core">
+            <div class="emblem-pf">P.F.</div>
+            <div class="emblem-sub">CLEANS</div>
+          </div>
+        </div>
+        <div class="pill"><span class="dot"></span> PFCLEANS SIBIU • ATELIER & INTERVENȚII LOCALE</div>
+      </div>
+
+      <h1>Textile curate în profunzime, <span>estimare clară</span> în Sibiu.</h1>
+      <p class="hero-sub">
+        Covoare, canapele, saltele și tapițerie auto. Calculezi rapid intervalul orientativ și trimiți cererea direct pe WhatsApp.
+      </p>
+      <div class="hero-cta">
+        <a href="#estimator" class="btn-main">Calculează estimarea</a>
+        <a id="heroWaLink" href="#" target="_blank" rel="noopener" class="btn-ghost">WhatsApp direct</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>Extracție</strong>
+          <span>Curățare din fibre</span>
+        </div>
+        <div class="stat">
+          <strong>Abur / Ozon</strong>
+          <span>Igienizare opțională</span>
+        </div>
+        <div class="stat">
+          <strong>Sibiu</strong>
+          <span>Domiciliu & atelier</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap stack">
+    <section class="card">
+      <h2>Servicii & galerie foto</h2>
+      <p class="lead">Cadre curate în tonurile de alb și albastru PFcleans, pregătite pentru fotografiile tale reale.</p>
+
+      <div class="services-grid">
+        <article class="srv-card">
+          <div class="srv-visual" id="box-covoare">
+            <span class="srv-tag">La mp</span>
+            <img src="img/covoare.jpg" alt="Curățare covoare și mochete PFcleans Sibiu" onload="this.parentElement.classList.add('has-photo')" onerror="this.parentElement.classList.remove('has-photo')" />
+            <div class="srv-placeholder">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#1b639b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="10" y="14" width="44" height="36" rx="6" />
+                <path d="M10 24h44M10 40h44M22 14v36M42 14v36" opacity="0.65" />
+              </svg>
+              <span>Foto covoare (img/covoare.jpg)</span>
+            </div>
+          </div>
+          <div class="srv-body">
+            <div class="srv-top">
+              <span class="srv-title">Covoare & mochete</span>
+              <span class="srv-price">20 – 28 lei / mp</span>
+            </div>
+            <p class="srv-desc">Spălare și extracție în profunzime pentru covoare, traverse și mochete cu trafic zilnic.</p>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-visual" id="box-canapea">
+            <span class="srv-tag">La loc</span>
+            <img src="img/canapea.jpg" alt="Curățare canapele și colțare PFcleans Sibiu" onload="this.parentElement.classList.add('has-photo')" onerror="this.parentElement.classList.remove('has-photo')" />
+            <div class="srv-placeholder">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#1b639b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 34v-8a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v8" />
+                <path d="M8 34h48v12a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V34Z" />
+                <path d="M14 50v4M50 50v4" />
+              </svg>
+              <span>Foto canapea (img/canapea.jpg)</span>
+            </div>
+          </div>
+          <div class="srv-body">
+            <div class="srv-top">
+              <span class="srv-title">Canapele & colțare</span>
+              <span class="srv-price">60 – 85 lei / loc</span>
+            </div>
+            <p class="srv-desc">Îndepărtare pete, praf și mirosuri din tapițeria textilă de living, birou sau spații comerciale.</p>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-visual" id="box-saltea">
+            <span class="srv-tag">La bucată</span>
+            <img src="img/saltea.jpg" alt="Curățare și igienizare saltele PFcleans Sibiu" onload="this.parentElement.classList.add('has-photo')" onerror="this.parentElement.classList.remove('has-photo')" />
+            <div class="srv-placeholder">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#1b639b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="24" width="48" height="20" rx="5" />
+                <path d="M14 24v-4a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v4M32 24v-4a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v4" />
+                <path d="M14 44v5M50 44v5" />
+              </svg>
+              <span>Foto saltea (img/saltea.jpg)</span>
+            </div>
+          </div>
+          <div class="srv-body">
+            <div class="srv-top">
+              <span class="srv-title">Saltele</span>
+              <span class="srv-price">140 – 220 lei / buc</span>
+            </div>
+            <p class="srv-desc">Curățare și împrospătare în profunzime, cu opțiune suplimentară de igienizare cu abur sau ozon.</p>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-visual" id="box-auto">
+            <span class="srv-tag">La mașină</span>
+            <img src="img/auto.jpg" alt="Curățare tapițerie și interior auto PFcleans Sibiu" onload="this.parentElement.classList.add('has-photo')" onerror="this.parentElement.classList.remove('has-photo')" />
+            <div class="srv-placeholder">
+              <svg viewBox="0 0 64 64" fill="none" stroke="#1b639b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 38l4-12a5 5 0 0 1 4.7-3.4h22.6A5 5 0 0 1 48 26l4 12" />
+                <rect x="8" y="38" width="48" height="10" rx="4" />
+                <circle cx="17" cy="48" r="4" />
+                <circle cx="47" cy="48" r="4" />
+              </svg>
+              <span>Foto auto (img/auto.jpg)</span>
+            </div>
+          </div>
+          <div class="srv-body">
+            <div class="srv-top">
+              <span class="srv-title">Tapițerie & interior auto</span>
+              <span class="srv-price">180 – 320 lei / mașină</span>
+            </div>
+            <p class="srv-desc">Scaune, banchete, mochete și suprafețe interioare curățate atent pentru un habitaclu curat.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="estimator" class="card">
+      <h2>PFcleans Sibiu — Estimare rapidă</h2>
+      <p class="lead">Alege serviciul și detaliile, vezi estimarea orientativă și trimite direct pe WhatsApp.</p>
+
+      <div class="field">
+        <label for="service">Serviciu</label>
+        <select id="service">
+          <option value="covoare" data-unit="mp" data-min="20" data-max="28">Curățare covoare / mochete (lei / mp)</option>
+          <option value="canapea" data-unit="locuri" data-min="60" data-max="85">Curățare canapea / colțar (lei / loc)</option>
+          <option value="saltea" data-unit="buc" data-min="140" data-max="220">Curățare saltea (lei / bucată)</option>
+          <option value="auto" data-unit="masina" data-min="180" data-max="320">Tapițerie / interior auto (lei / mașină)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label id="qtyLabel" for="qty">Suprafață (mp)</label>
+        <input id="qty" type="number" min="1" step="0.5" value="8" />
+      </div>
+
+      <div class="checkbox-row">
+        <input id="sanitization" type="checkbox" />
+        <label for="sanitization" style="margin:0; font-weight:500;">Adaugă igienizare abur / ozon (+50 – 80 lei orientativ)</label>
+      </div>
+
+      <div class="field">
+        <label for="zone">Zonă în Sibiu / Predare</label>
+        <input id="zone" type="text" placeholder="Ex: Ștrand, Șoseaua Alba Iulia, predare la atelier" />
+      </div>
+
+      <div class="field">
+        <label for="notes">Detalii suplimentare (opțional)</label>
+        <textarea id="notes" placeholder="Ex: pete, păr animale, ziua preferată..."></textarea>
+      </div>
+
+      <div class="estimate-box">
+        <div class="estimate-label">Estimare orientativă</div>
+        <div class="estimate-value" id="estimateValue">160 – 224 lei</div>
+        <div class="estimate-note">Prețul final se confirmă după măsurători/verificare sau la predare.</div>
+      </div>
+
+      <a id="waLink" class="btn-wa" href="#" target="_blank" rel="noopener">
+        Trimite cererea pe WhatsApp
+      </a>
+
+      <div class="preview" id="msgPreview"></div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <span>Estimare curentă</span>
+        <strong id="stickyEstimate">160 – 224 lei</strong>
+      </div>
+      <a id="stickyWaLink" class="sticky-btn" href="#" target="_blank" rel="noopener">Trimite pe WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    const WA_PHONE = "40754768524";
+
+    const serviceEl = document.getElementById("service");
+    const qtyEl = document.getElementById("qty");
+    const qtyLabelEl = document.getElementById("qtyLabel");
+    const sanEl = document.getElementById("sanitization");
+    const zoneEl = document.getElementById("zone");
+    const notesEl = document.getElementById("notes");
+    const estimateValueEl = document.getElementById("estimateValue");
+    const stickyEstimateEl = document.getElementById("stickyEstimate");
+    const waLinkEl = document.getElementById("waLink");
+    const stickyWaLinkEl = document.getElementById("stickyWaLink");
+    const heroWaLinkEl = document.getElementById("heroWaLink");
+    const msgPreviewEl = document.getElementById("msgPreview");
+
+    heroWaLinkEl.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Bună! Aș dori mai multe detalii și o programare la PFcleans Sibiu.")}`;
+
+    const unitLabels = {
+      mp: { label: "Suprafață (mp)", unitText: "mp", defaultQty: 8 },
+      locuri: { label: "Număr locuri", unitText: "locuri", defaultQty: 3 },
+      buc: { label: "Număr bucăți", unitText: "buc", defaultQty: 1 },
+      masina: { label: "Număr mașini", unitText: "mașini", defaultQty: 1 }
+    };
+
+    function updateAll(resetQty = false) {
+      const opt = serviceEl.options[serviceEl.selectedIndex];
+      const unit = opt.dataset.unit;
+      const minRate = Number(opt.dataset.min);
+      const maxRate = Number(opt.dataset.max);
+      const serviceText = opt.text.split(" (")[0];
+
+      qtyLabelEl.textContent = unitLabels[unit].label;
+      if (resetQty) {
+        qtyEl.value = unitLabels[unit].defaultQty;
+      }
+
+      const qty = Math.max(0.5, Number(qtyEl.value) || 1);
+      let totalMin = Math.round(qty * minRate);
+      let totalMax = Math.round(qty * maxRate);
+
+      if (sanEl.checked) {
+        totalMin += 50;
+        totalMax += 80;
+      }
+
+      const estimateText = `${totalMin} – ${totalMax} lei`;
+      estimateValueEl.textContent = estimateText;
+      stickyEstimateEl.textContent = estimateText;
+
+      const zoneText = zoneEl.value.trim() || "nespecificată";
+      const notesText = notesEl.value.trim();
+      const extraText = sanEl.checked ? "Da (abur / ozon)" : "Nu";
+
+      const lines = [
+        "Bună! Vreau o programare / confirmare la PFcleans Sibiu:",
+        `• Serviciu: ${serviceText}`,
+        `• Cantitate: ${qty} ${unitLabels[unit].unitText}`,
+        `• Igienizare abur/ozon: ${extraText}`,
+        `• Estimare site: ${estimateText}`,
+        `• Zonă / predare: ${zoneText}`
+      ];
+
+      if (notesText) {
+        lines.push(`• Detalii: ${notesText}`);
+      }
+
+      const message = lines.join("\n");
+      msgPreviewEl.textContent = "Previzualizare mesaj WhatsApp:\n\n" + message;
+      const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+      waLinkEl.href = waUrl;
+      stickyWaLinkEl.href = waUrl;
+    }
+
+    serviceEl.addEventListener("change", () => updateAll(true));
+    qtyEl.addEventListener("input", () => updateAll(false));
+    sanEl.addEventListener("change", () => updateAll(false));
+    zoneEl.addEventListener("input", () => updateAll(false));
+    notesEl.addEventListener("input", () => updateAll(false));
+
+    updateAll(false);
+  </script>
+</body>
+</html>
