@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PFcleans Sibiu — Curățare Textile & Detailing</title>
+  <style>
+    :root {
+      --blue-dark: #124670;
+      --blue: #1b639b;
+      --blue-soft: #eef6fc;
+      --blue-tint: #f8fbff;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #0f2438;
+      --muted: #4b657d;
+      --border: #d7e7f5;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, var(--blue-tint) 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 16px 32px;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+      padding: 20px 16px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid #c3dcf2;
+      color: var(--blue-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: clamp(1.6rem, 5vw, 2.15rem);
+      line-height: 1.15;
+      color: var(--blue-dark);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 580px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--wa);
+      color: #ffffff;
+      flex: 1 1 200px;
+    }
+
+    .btn-primary:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--blue-dark);
+      border: 1.5px solid var(--blue);
+      flex: 1 1 160px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--blue-soft);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(18, 70, 112, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--blue-dark);
+    }
+
+    .lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .srv-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-box {
+      height: 150px;
+      background: var(--blue-tint);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-box.has-photo img {
+      display: block;
+    }
+
+    .photo-box.has-photo .photo-label {
+      display: none;
+    }
+
+    .photo-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: #ffffff;
+      border: 1px solid #c9e1f5;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .srv-body {
+      padding: 14px;
+    }
+
+    .srv-title {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .srv-desc {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--blue-dark);
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #bfd7ec;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    select:focus,
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(27, 99, 155, 0.14);
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #c9e1f5;
+      border-radius: 12px;
+      background: var(--blue-tint);
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .checkbox-row input {
+      width: auto;
+      margin: 0;
+    }
+
+    .summary-box {
+      background: var(--blue-soft);
+      border: 1px solid #c3dcf2;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+
+    .summary-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--blue);
+    }
+
+    .summary-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-top: 4px;
+    }
+
+    .btn-wa {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--wa);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    .preview {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--blue-tint);
+      border: 1px dashed #a7c9e8;
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: pre-line;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(18, 70, 112, 0.08);
+      padding: 10px 14px;
+      z-index: 50;
+    }
+
+    .sticky-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .sticky-btn {
+      background: var(--wa);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">PFcleans Sibiu</span>
+      <h1>Curățare textile, tapițerie și interior auto în Sibiu.</h1>
+      <p class="hero-sub">
+        Completezi rapid detaliile lucrării și trimiți cererea direct pe WhatsApp pentru ofertă și programare.
+      </p>
+      <div class="actions">
+        <a href="#cerere" class="btn-primary">Trimite cerere pe WhatsApp</a>
+        <a href="#servicii" class="btn-secondary">Vezi serviciile</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap stack">
+    <section id="servicii" class="card">
+      <h2>Servicii</h2>
+      <p class="lead">Lucrăm la domiciliu, la atelier sau pe bază de programare în Sibiu.</p>
+
+      <div class="grid">
+        <article class="srv-card">
+          <div class="photo-box">
+            <img src="img/covoare.jpg" alt="Covoare și mochete PFcleans Sibiu" onload="this.parentElement.classList.add('has-photo')" onerror="this.parentElement.classList.remove('has-photo')" />
+            <span class="photo-label">Poză covoare: img/covoare.jpg</span>
+          </div>
+          <div class="srv-body">
+            <h3 class="srv-title">Covoare & mochete</h3>
+            <p class="srv-desc">Spălare și extracție pentru covoare de cameră, traverse și mochete.</p>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="photo-box">
+            <img src="img/canapea.jpg" alt="Canapele și colțare PFcleans Sibiu" onload="this.parentElement.classList.add('has-photo')" onerror="this.parentElement.classList.remove('has-photo')" />
+            <span class="photo-label">Poză canapele: img/canapea.jpg</span>
+          </div>
+          <div class="srv-body">
+            <h3 class="srv-title">Canapele & colțare</h3>
+            <p class="srv-desc">Curățare tapițerie textilă pentru canapele, colțare, fotolii și scaune.</p>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="photo-box">
+            <img src="img/saltea.jpg" alt="Saltele PFcleans Sibiu" onload="this.parentElement.classList.add('has-photo')" onerror="this.parentElement.classList.remove('has-photo')" />
+            <span class="photo-label">Poză saltele: img/saltea.jpg</span>
+          </div>
+          <div class="srv-body">
+            <h3 class="srv-title">Saltele</h3>
+            <p class="srv-desc">Curățare și împrospătare în profunzime pentru saltele de orice dimensiune.</p>
+          </div>
+        </article>
+
+        <article class="srv-card">
+          <div class="photo-box">
+            <img src="img/auto.jpg" alt="Interior și detailing auto PFcleans Sibiu" onload="this.parentElement.classList.add('has-photo')" onerror="this.parentElement.classList.remove('has-photo')" />
+            <span class="photo-label">Poză auto: img/auto.jpg</span>
+          </div>
+          <div class="srv-body">
+            <h3 class="srv-title">Interior & detailing auto</h3>
+            <p class="srv-desc">Curățare scaune, banchete, mochete și suprafețe interioare auto.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cerere" class="card">
+      <h2>Cere ofertă pe WhatsApp</h2>
+      <p class="lead">Selectezi ce ai de curățat, iar mesajul se pregătește automat.</p>
+
+      <div class="field">
+        <label for="service">Serviciu</label>
+        <select id="service">
+          <option value="Covoare / mochete" data-unit="mp" data-default="8">Covoare / mochete</option>
+          <option value="Canapea / colțar" data-unit="locuri" data-default="3">Canapea / colțar</option>
+          <option value="Saltea" data-unit="buc" data-default="1">Saltea</option>
+          <option value="Interior / detailing auto" data-unit="masina" data-default="1">Interior / detailing auto</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label id="qtyLabel" for="qty">Suprafață (mp)</label>
+        <input id="qty" type="number" min="0.5" step="0.5" value="8" />
+      </div>
+
+      <div class="checkbox-row">
+        <input id="sanitization" type="checkbox" />
+        <label for="sanitization" style="margin:0; font-weight:500;">Adaugă igienizare abur / ozon</label>
+      </div>
+
+      <div class="field">
+        <label for="zone">Zonă în Sibiu / Predare</label>
+        <input id="zone" type="text" placeholder="Ex: Ștrand, Șoseaua Alba Iulia, atelier" />
+      </div>
+
+      <div class="field">
+        <label for="notes">Detalii (opțional)</label>
+        <textarea id="notes" placeholder="Ex: dimensiuni aproximative, pete, ziua preferată..."></textarea>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-title">Solicitare selectată</div>
+        <div class="summary-text" id="summaryText">Covoare / mochete • 8 mp</div>
+      </div>
+
+      <a id="waLink" class="btn-wa" href="#" target="_blank" rel="noopener">
+        Trimite cererea pe WhatsApp
+      </a>
+
+      <div class="preview" id="msgPreview"></div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-text" id="stickyText">PFcleans Sibiu</div>
+      <a id="stickyWaLink" class="sticky-btn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    const WA_PHONE = "40754768524";
+
+    const serviceEl = document.getElementById("service");
+    const qtyEl = document.getElementById("qty");
+    const qtyLabelEl = document.getElementById("qtyLabel");
+    const sanEl = document.getElementById("sanitization");
+    const zoneEl = document.getElementById("zone");
+    const notesEl = document.getElementById("notes");
+    const summaryTextEl = document.getElementById("summaryText");
+    const stickyTextEl = document.getElementById("stickyText");
+    const waLinkEl = document.getElementById("waLink");
+    const stickyWaLinkEl = document.getElementById("stickyWaLink");
+    const msgPreviewEl = document.getElementById("msgPreview");
+
+    const unitConfig = {
+      mp: { label: "Suprafață (mp)", unit: "mp", defaultQty: 8 },
+      locuri: { label: "Număr locuri", unit: "locuri", defaultQty: 3 },
+      buc: { label: "Număr bucăți", unit: "buc", defaultQty: 1 },
+      masina: { label: "Număr mașini", unit: "mașini", defaultQty: 1 }
+    };
+
+    function updateForm(resetQty = false) {
+      const opt = serviceEl.options[serviceEl.selectedIndex];
+      const unitKey = opt.dataset.unit;
+      const cfg = unitConfig[unitKey];
+      const serviceName = opt.value;
+
+      qtyLabelEl.textContent = cfg.label;
+      if (resetQty) {
+        qtyEl.value = cfg.defaultQty;
+      }
+
+      const qty = Math.max(0.5, Number(qtyEl.value) || cfg.defaultQty);
+      const zone = zoneEl.value.trim() || "nespecificată";
+      const notes = notesEl.value.trim();
+      const extra = sanEl.checked ? "Da (abur / ozon)" : "Nu";
+
+      summaryTextEl.textContent = `${serviceName} • ${qty} ${cfg.unit}`;
+      stickyTextEl.textContent = `${serviceName} (${qty} ${cfg.unit})`;
+
+      const lines = [
+        "Bună! Aș dori o ofertă / programare la PFcleans Sibiu:",
+        `• Serviciu: ${serviceName}`,
+        `• Cantitate: ${qty} ${cfg.unit}`,
+        `• Igienizare abur/ozon: ${extra}`,
+        `• Zonă / predare: ${zone}`
+      ];
+
+      if (notes) {
+        lines.push(`• Detalii: ${notes}`);
+      }
+
+      const message = lines.join("\n");
+      msgPreviewEl.textContent = "Previzualizare mesaj WhatsApp:\n\n" + message;
+
+      const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+      waLinkEl.href = waUrl;
+      stickyWaLinkEl.href = waUrl;
+    }
+
+    serviceEl.addEventListener("change", () => updateForm(true));
+    qtyEl.addEventListener("input", () => updateForm(false));
+    sanEl.addEventListener("change", () => updateForm(false));
+    zoneEl.addEventListener("input", () => updateForm(false));
+    notesEl.addEventListener("input", () => updateForm(false));
+
+    updateForm(false);
+  </script>
+</body>
+</html>
